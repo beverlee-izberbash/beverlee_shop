@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Коралловый Кальций Beverlee | Избербаш</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #007bb5; /* Глубокий синий (океан) */
+            --accent: #ff9800;  
+            --bg: #f9fcff;
+            --text: #2c3e50;
+        }
+        
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Montserrat', sans-serif; }
+        body { background-color: var(--bg); color: var(--text); overflow-x: hidden; }
+        
+        /* Анимации загрузки */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(0, 123, 181, 0.7); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 15px rgba(0, 123, 181, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(0, 123, 181, 0); }
+        }
+        
+        /* Классы для анимации при прокрутке */
+        .hidden { opacity: 0; transform: translateY(40px); transition: all 0.8s ease-out; }
+        .show { opacity: 1; transform: translateY(0); }
+
+        /* Главный экран */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+            padding: 20px;
+        }
+        
+        .hero h1 { 
+            font-size: 3.5rem; 
+            color: var(--primary); 
+            margin-bottom: 20px; 
+            animation: fadeInDown 1s ease-out; 
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        .hero p { 
+            font-size: 1.2rem; 
+            line-height: 1.6;
+            max-width: 600px; 
+            margin-bottom: 30px; 
+            animation: fadeInUp 1.2s ease-out; 
+        }
+        
+        .price-tag {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #d32f2f;
+            margin-bottom: 30px;
+            background: #fff;
+            padding: 10px 30px;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            animation: fadeInUp 1.4s ease-out;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background-color: var(--primary);
+            color: #fff;
+            text-decoration: none;
+            padding: 18px 45px;
+            border-radius: 40px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            animation: fadeInUp 1.6s ease-out, pulse 2s infinite 2s;
+            transition: background 0.3s, transform 0.2s;
+        }
+        
+        .cta-button:hover { 
+            background-color: #005f8c; 
+            transform: scale(1.02);
+        }
+
+        /* Преимущества */
+        .features { padding: 80px 20px; max-width: 1100px; margin: 0 auto; text-align: center; }
+        .features h2 { font-size: 2.2rem; margin-bottom: 50px; color: var(--primary); }
+        .cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; }
+        
+        .card {
+            background: #fff;
+            padding: 40px 30px;
+            border-radius: 20px;
+            width: 320px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .card:hover { 
+            transform: translateY(-10px); 
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        }
+        
+        .card h3 { color: var(--primary); margin-bottom: 15px; font-size: 1.4rem; }
+        .card p { line-height: 1.6; color: #555; }
+
+        /* Подвал */
+        .footer { background: var(--primary); color: #fff; text-align: center; padding: 60px 20px; }
+        .footer h2 { margin-bottom: 20px; font-size: 2rem; }
+        .footer p { margin-bottom: 10px; font-size: 1.2rem; }
+        
+        .footer-btn {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 15px 40px;
+            border: 2px solid #fff;
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+        }
+        
+        .footer-btn:hover { background: #fff; color: var(--primary); }
+
+        /* Адаптивность для телефонов */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.3rem; }
+            .hero p { font-size: 1rem; }
+            .price-tag { font-size: 2rem; }
+            .cta-button { padding: 15px 30px; font-size: 1.1rem; width: 90%; max-width: 350px;}
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <h1>Японский Коралловый Кальций Beverlee</h1>
+        <p>Уникальный минеральный комплекс из Японии. Обогащен 60 микроэлементами с усвояемостью 97%.<br>Оригинальная продукция в г. Избербаш.</p>
+        <div class="price-tag">32 000 руб.</div>
+        <a href="https://t.me/ismailov_tagir" class="cta-button" target="_blank">Купить / Связаться</a>
+    </section>
+
+    <section class="features">
+        <h2 class="hidden">Почему выбирают именно этот кальций?</h2>
+        <div class="cards">
+            <div class="card hidden">
+                <h3>🇯🇵 100% Оригинал</h3>
+                <p>Производится в Японии по строгим мировым стандартам качества. Гарантия подлинности продукта.</p>
+            </div>
+            <div class="card hidden">
+                <h3>⚡ Максимальная польза</h3>
+                <p>Благодаря природной коралловой основе, минералы усваиваются организмом максимально быстро и эффективно.</p>
+            </div>
+            <div class="card hidden">
+                <h3>📦 Удобно забрать</h3>
+                <p>Находимся в Избербаше. Вы можете получить продукт лично в руки или мы организуем быструю доставку.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <h2 class="hidden">Готовы оформить заказ?</h2>
+        <p class="hidden">Стоимость полного комплекса: <strong>32 000 руб.</strong></p>
+        <a href="https://t.me/ismailov_tagir" class="footer-btn hidden" target="_blank">Написать в Telegram</a>
+        <p style="margin-top: 50px; font-size: 0.9rem; opacity: 0.7;">© 2026 Beverlee Избербаш. Все права защищены.</p>
+    </footer>
+
+    <script>
+        // Скрипт для красивого появления элементов при прокрутке экрана
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+                }
+            });
+        }, { threshold: 0.15 });
+
+        const hiddenElements = document.querySelectorAll('.hidden');
+        hiddenElements.forEach((el) => observer.observe(el));
+    </script>
+</body>
+</html>
