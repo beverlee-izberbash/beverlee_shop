@@ -11,6 +11,7 @@
         :root {
             --bg-dark: #070c14;
             --bg-card: rgba(16, 26, 43, 0.6);
+            --bg-news: rgba(22, 33, 53, 0.8);
             --border-card: rgba(212, 175, 55, 0.15);
             --gold: #d4af37;
             --gold-gradient: linear-gradient(135deg, #f5d77f 0%, #d4af37 50%, #aa820a 100%);
@@ -28,16 +29,9 @@
         .glow-1 { width: 500px; height: 500px; background: #004e92; top: -100px; left: -100px; }
         .glow-2 { width: 600px; height: 600px; background: #d4af37; bottom: -200px; right: -100px; }
 
-        /* Классы для анимаций появления (Scroll Reveal) */
-        .reveal {
-            opacity: 0;
-            transform: translateY(40px) scale(0.98);
-            transition: all 0.9s cubic-bezier(0.25, 1, 0.5, 1);
-        }
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0) scale(1);
-        }
+        /* Анимации появления (Scroll Reveal) */
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 0.9s cubic-bezier(0.25, 1, 0.5, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
         .delay-1 { transition-delay: 0.1s; }
         .delay-2 { transition-delay: 0.2s; }
         .delay-3 { transition-delay: 0.3s; }
@@ -77,42 +71,54 @@
         .btn-partner { background: var(--gold-gradient); color: #1a1200; }
         .btn-partner:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(212, 175, 55, 0.3); }
 
-        /* Каталог */
-        .catalog-section { padding: 80px 20px; max-width: 1200px; margin: 0 auto; }
-        .section-title { text-align: center; margin-bottom: 60px; }
+        /* Секции */
+        .section-wrapper { padding: 80px 20px; max-width: 1200px; margin: 0 auto; }
+        .section-title { text-align: center; margin-bottom: 50px; }
         .section-title h2 { font-family: 'Playfair Display', serif; font-size: 2.8rem; margin-bottom: 15px; }
         
-        .grid {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;
-        }
+        /* Каталог */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
         .card {
             background: var(--bg-card); border: 1px solid var(--border-card); border-radius: 24px;
-            padding: 40px 30px; backdrop-filter: blur(10px); position: relative; overflow: hidden;
-            transition: all 0.5s ease; display: flex; flex-direction: column; justify-content: space-between;
+            padding: 40px 30px; backdrop-filter: blur(10px); transition: all 0.5s ease;
+            display: flex; flex-direction: column; justify-content: space-between;
         }
-        .card::before {
-            content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
-            transition: left 0.7s ease;
-        }
-        .card:hover {
-            transform: translateY(-10px) scale(1.02); border-color: rgba(212, 175, 55, 0.4);
-            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
-        }
-        .card:hover::before { left: 150%; }
-        
+        .card:hover { transform: translateY(-10px); border-color: rgba(212, 175, 55, 0.4); box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5); }
         .card-badge {
             display: inline-block; background: var(--gold-gradient); color: #000; font-size: 0.75rem;
             font-weight: 800; padding: 5px 12px; border-radius: 8px; text-transform: uppercase; margin-bottom: 20px;
         }
         .card h3 { font-size: 1.6rem; margin-bottom: 15px; font-family: 'Playfair Display', serif; }
         .card p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 30px; line-height: 1.7; }
-        
         .price { font-size: 2rem; font-weight: 800; color: var(--gold); border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; }
+
+        /* Блок Статьи и Отзывы (В стиле Red Bull) */
+        .news-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px;
+        }
+        .news-card {
+            background: var(--bg-news); border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px; overflow: hidden; display: flex; flex-direction: column;
+            text-decoration: none; transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .news-card:hover {
+            transform: translateY(-6px); box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+            border-color: rgba(212, 175, 55, 0.3);
+        }
+        .news-image { width: 100%; height: 200px; object-fit: cover; }
+        .news-content { padding: 25px; display: flex; flex-direction: column; flex-grow: 1; }
+        .news-tag { font-size: 0.75rem; font-weight: 800; color: var(--gold); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 12px; }
+        .news-title { color: #fff; font-size: 1.25rem; font-weight: 700; margin-bottom: 12px; line-height: 1.4; }
+        .news-excerpt { color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; margin-bottom: 20px; flex-grow: 1; }
+        .news-meta {
+            display: flex; justify-content: space-between; align-items: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 15px;
+            font-size: 0.8rem; color: #7f8ea3; font-weight: 600;
+        }
 
         /* Партнерский блок */
         .partner-box {
-            margin: 100px auto; max-width: 900px; text-align: center; padding: 60px 40px;
+            margin: 60px auto 100px; max-width: 900px; text-align: center; padding: 60px 40px;
             background: linear-gradient(180deg, var(--bg-card) 0%, rgba(16,26,43,0.2) 100%);
             border-radius: 30px; border: 1px solid var(--border-card);
         }
@@ -148,55 +154,108 @@
             </div>
         </section>
 
-        <section class="catalog-section">
+        <!-- Каталог -->
+        <section class="section-wrapper">
             <div class="section-title reveal">
                 <h2>Коллекция Здоровья</h2>
                 <p style="color: var(--text-muted);">Лучшие разработки японских ученых для вашего организма</p>
             </div>
 
             <div class="grid">
-                <!-- Magic Pack -->
                 <div class="card reveal delay-1">
                     <div>
                         <span class="card-badge">Хит продаж (Курс на 6 мес)</span>
                         <h3>Magic Pack</h3>
-                        <p>Флагманский комплекс. Включает 6 упаковок Активного Кораллового Кальция (свыше 60 минералов) и 3 упаковки Коэнзима QH. Полная перезагрузка организма, укрепление костей и мощная защита сердца.</p>
+                        <p>Флагманский комплекс. Включает 6 упаковок Активного Кораллового Кальция и 3 упаковки Коэнзима QH. Полная перезагрузка организма.</p>
                     </div>
                     <div class="price">$380</div>
                 </div>
-
-                <!-- Top Force -->
                 <div class="card reveal delay-2">
                     <div>
                         <span class="card-badge">Энергия и баланс</span>
                         <h3>Top Force</h3>
-                        <p>Уникальное сочетание горечишника японского и топинамбура. Идеальный продукт для снижения уровня сахара в крови, улучшения обмена веществ и мощной поддержки иммунитета.</p>
+                        <p>Сочетание горечишника японского и топинамбура. Идеально для снижения уровня сахара в крови и поддержки иммунитета.</p>
                     </div>
                     <div class="price">$380</div>
                 </div>
-
-                <!-- For Beauty -->
                 <div class="card reveal delay-3">
                     <div>
                         <span class="card-badge">Молодость</span>
                         <h3>For Beauty</h3>
-                        <p>Эликсир красоты изнутри. Содержит пептиды коллагена, эластин, гиалуроновую кислоту и церамиды. Возвращает коже упругость, а суставам — подвижность.</p>
-                    </div>
-                    <div class="price">$380</div>
-                </div>
-
-                <!-- Super Omega -->
-                <div class="card reveal delay-1">
-                    <div>
-                        <span class="card-badge">Защита сосудов</span>
-                        <h3>Super Omega</h3>
-                        <p>Очищенный рыбий жир, сквален и наттокиназа. Предотвращает тромбообразование, улучшает память, зрение и поддерживает здоровье сердечно-сосудистой системы на высшем уровне.</p>
+                        <p>Эликсир красоты изнутри. Пептиды коллагена, эластин и гиалуроновая кислота. Возвращает коже упругость, а суставам — подвижность.</p>
                     </div>
                     <div class="price">$380</div>
                 </div>
             </div>
         </section>
 
+        <!-- НОВЫЙ БЛОК: Статьи и Отзывы -->
+        <section class="section-wrapper" style="padding-top: 40px;">
+            <div class="section-title reveal">
+                <h2>Результаты и Отзывы</h2>
+                <p style="color: var(--text-muted);">Реальные истории восстановления и статьи о здоровье</p>
+            </div>
+
+            <div class="news-grid">
+                <!-- Карточка 1 -->
+                <a href="https://chat.whatsapp.com/YOUR_CLIENT_GROUP_LINK" class="news-card reveal delay-1">
+                    <img src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Здоровье суставов" class="news-image">
+                    <div class="news-content">
+                        <span class="news-tag">СУСТАВЫ И КОСТИ</span>
+                        <h3 class="news-title">Свобода движения: как я забыла о боли в коленях</h3>
+                        <p class="news-excerpt">«Долгие годы остеохондроз и боль в суставах не давали покоя. Спустя два месяца приема Magic Pack я снова могу долго ходить и вести активный образ жизни без уколов».</p>
+                        <div class="news-meta">
+                            <span>Читать отзыв</span>
+                            <span>3 мин</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Карточка 2 -->
+                <a href="https://chat.whatsapp.com/YOUR_CLIENT_GROUP_LINK" class="news-card reveal delay-2">
+                    <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Иммунитет" class="news-image">
+                    <div class="news-content">
+                        <span class="news-tag">ИММУНИТЕТ И ЭНЕРГИЯ</span>
+                        <h3 class="news-title">Восстановление дыхания и мощный прилив сил</h3>
+                        <p class="news-excerpt">«Сильнейшая слабость после пневмонии не проходила неделями. Коэнзим QH и минералы из комплекса помогли мне восстановить легкие и вернуть энергию».</p>
+                        <div class="news-meta">
+                            <span>Читать отзыв</span>
+                            <span>2 мин</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Карточка 3 -->
+                <a href="https://chat.whatsapp.com/YOUR_CLIENT_GROUP_LINK" class="news-card reveal delay-3">
+                    <img src="https://images.unsplash.com/photo-1511295742362-92c96b124e52?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Нервная система" class="news-image">
+                    <div class="news-content">
+                        <span class="news-tag">НЕРВНАЯ СИСТЕМА</span>
+                        <h3 class="news-title">Жизнь без бессонницы и стресса</h3>
+                        <p class="news-excerpt">«Раньше я была полностью зависима от снотворных препаратов. Сейчас мой сон глубокий, а нервная система абсолютно спокойно реагирует на любые стрессовые ситуации».</p>
+                        <div class="news-meta">
+                            <span>Читать отзыв</span>
+                            <span>4 мин</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Карточка 4 -->
+                <a href="https://chat.whatsapp.com/YOUR_CLIENT_GROUP_LINK" class="news-card reveal delay-1">
+                    <img src="https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Сосуды" class="news-image">
+                    <div class="news-content">
+                        <span class="news-tag">СОСУДЫ И КРОВЬ</span>
+                        <h3 class="news-title">Нормализация давления и сахара в крови</h3>
+                        <p class="news-excerpt">«Потрясающий результат: благодаря курсу активного кораллового кальция сахар пришел в норму, а опасные скачки артериального давления остались в прошлом».</p>
+                        <div class="news-meta">
+                            <span>Читать отзыв</span>
+                            <span>3 мин</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- Партнерский блок -->
         <section class="partner-box reveal">
             <h2 style="font-family: 'Playfair Display', serif; font-size: 2.5rem; margin-bottom: 20px;">Бизнес с Beverlee</h2>
             <p style="color: var(--text-muted); margin-bottom: 40px; font-size: 1.1rem; max-width: 600px; margin-left: auto; margin-right: auto;">
@@ -216,21 +275,14 @@
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             const reveals = document.querySelectorAll('.reveal');
-            
             const observer = new IntersectionObserver((entries) => {
                 entries.forEach(entry => {
                     if (entry.isIntersecting) {
                         entry.target.classList.add('active');
                     }
                 });
-            }, {
-                threshold: 0.1,
-                rootMargin: "0px 0px -50px 0px"
-            });
-
-            reveals.forEach(reveal => {
-                observer.observe(reveal);
-            });
+            }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
+            reveals.forEach(reveal => observer.observe(reveal));
         });
     </script>
 </body>
