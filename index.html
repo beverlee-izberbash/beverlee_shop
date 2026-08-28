@@ -16,26 +16,35 @@
             --gold: #d4af37;
             --gold-gradient: linear-gradient(135deg, #f5d77f 0%, #d4af37 50%, #aa820a 100%);
             --text-main: #f0f4f8;
-            --text-muted: #a8b8d0; /* Сделал текст чуть светлее для контраста */
+            --text-muted: #a8b8d0;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
         
-        /* КОСМОС НА ВЕСЬ САЙТ */
         body { 
             background-color: var(--bg-dark); 
+            color: var(--text-main); 
+            overflow-x: hidden; 
+            line-height: 1.6; 
+            position: relative;
+        }
+
+        /* ИДЕАЛЬНЫЙ КОСМОС ДЛЯ ТЕЛЕФОНОВ И ПК */
+        .bg-space {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -10;
             background-image: linear-gradient(rgba(7, 12, 20, 0.6), rgba(7, 12, 20, 0.85)), 
                               url('https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
             background-size: cover;
             background-position: center;
-            background-attachment: fixed;
-            color: var(--text-main); 
-            overflow-x: hidden; 
-            line-height: 1.6; 
         }
 
         /* Фоновые элементы (цветные туманности) */
-        .glow { position: fixed; border-radius: 50%; filter: blur(150px); z-index: -1; opacity: 0.25; pointer-events: none; }
+        .glow { position: fixed; border-radius: 50%; filter: blur(150px); z-index: -5; opacity: 0.25; pointer-events: none; }
         .glow-1 { width: 500px; height: 500px; background: #004e92; top: -100px; left: -100px; }
         .glow-2 { width: 600px; height: 600px; background: #d4af37; bottom: -200px; right: -100px; }
 
@@ -50,7 +59,8 @@
         header {
             display: flex; justify-content: space-between; align-items: center; 
             padding: 24px 8%; border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(20px); position: sticky; top: 0; z-index: 100;
+            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            position: sticky; top: 0; z-index: 100;
         }
         .brand-logo {
             font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 700;
@@ -64,23 +74,16 @@
             align-items: center; text-align: center; padding: 80px 20px; 
         }
         
-        .hero-content {
-            max-width: 900px;
-            margin: 0 auto;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
+        .hero-content { max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
 
         .premium-tag {
             font-size: 0.85rem; text-transform: uppercase; letter-spacing: 3px; color: var(--gold);
             margin-bottom: 25px; padding: 8px 20px; border: 1px solid var(--border-card);
             border-radius: 30px; background: rgba(212, 175, 55, 0.1);
-            backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
             box-shadow: 0 4px 15px rgba(0,0,0,0.5);
         }
         
-        /* Тень для текста, чтобы он читался поверх звезд */
         .hero h1 { 
             font-family: 'Playfair Display', serif; font-size: 4rem; line-height: 1.1; margin-bottom: 25px; 
             text-shadow: 0 10px 30px rgba(0, 0, 0, 0.9);
@@ -94,47 +97,36 @@
 
         .hero p { 
             font-size: 1.15rem; color: var(--text-muted); max-width: 650px; margin-bottom: 40px; 
-            text-shadow: 0 4px 15px rgba(0, 0, 0, 0.9);
-            font-weight: 400;
+            text-shadow: 0 4px 15px rgba(0, 0, 0, 0.9); font-weight: 400;
         }
 
-        /* НОВЫЕ КНОПКИ (Стеклянные) */
+        /* КНОПКИ (Стеклянные) */
         .cta-container { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; width: 100%; position: relative; z-index: 10; }
         .btn {
             padding: 16px 35px; border-radius: 12px; text-decoration: none; font-weight: 600;
             font-size: 1.05rem; transition: all 0.4s ease; display: inline-flex; align-items: center; gap: 10px;
             backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-            color: #fff; /* Белый текст для контраста */
+            color: #fff;
         }
-        
-        /* Зеленая кнопка (WhatsApp) */
         .btn-client { 
-            background: rgba(37, 211, 102, 0.15); 
-            border: 1px solid rgba(37, 211, 102, 0.4); 
+            background: rgba(37, 211, 102, 0.15); border: 1px solid rgba(37, 211, 102, 0.4); 
             box-shadow: 0 10px 30px rgba(37, 211, 102, 0.15); 
         }
         .btn-client:hover { 
-            background: rgba(37, 211, 102, 0.3); 
-            border-color: rgba(37, 211, 102, 0.8);
-            transform: translateY(-5px); 
-            box-shadow: 0 15px 40px rgba(37, 211, 102, 0.3); 
+            background: rgba(37, 211, 102, 0.3); border-color: rgba(37, 211, 102, 0.8);
+            transform: translateY(-5px); box-shadow: 0 15px 40px rgba(37, 211, 102, 0.3); 
         }
-        
-        /* Золотая кнопка (Партнеры) */
         .btn-partner { 
-            background: rgba(212, 175, 55, 0.15); 
-            border: 1px solid rgba(212, 175, 55, 0.4); 
+            background: rgba(212, 175, 55, 0.15); border: 1px solid rgba(212, 175, 55, 0.4); 
             box-shadow: 0 10px 30px rgba(212, 175, 55, 0.15); 
         }
         .btn-partner:hover { 
-            background: rgba(212, 175, 55, 0.3); 
-            border-color: rgba(212, 175, 55, 0.8);
-            transform: translateY(-5px); 
-            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.3); 
+            background: rgba(212, 175, 55, 0.3); border-color: rgba(212, 175, 55, 0.8);
+            transform: translateY(-5px); box-shadow: 0 15px 40px rgba(212, 175, 55, 0.3); 
         }
 
         /* Секции */
-        .section-wrapper { padding: 80px 20px; max-width: 1200px; margin: 0 auto; }
+        .section-wrapper { padding: 80px 20px; max-width: 1200px; margin: 0 auto; position: relative; z-index: 5; }
         .section-title { text-align: center; margin-bottom: 50px; }
         .section-title h2 { font-family: 'Playfair Display', serif; font-size: 2.8rem; margin-bottom: 15px; text-shadow: 0 4px 15px rgba(0,0,0,0.5); }
         .section-subtitle { color: var(--text-muted); font-size: 1.1rem; max-width: 700px; margin: 0 auto; line-height: 1.6; }
@@ -143,8 +135,8 @@
         .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
         .card {
             background: var(--bg-card); border: 1px solid var(--border-card); border-radius: 24px;
-            padding: 40px 30px; backdrop-filter: blur(15px); transition: all 0.5s ease;
-            display: flex; flex-direction: column; justify-content: space-between;
+            padding: 40px 30px; backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+            transition: all 0.5s ease; display: flex; flex-direction: column; justify-content: space-between;
         }
         .card:hover { transform: translateY(-10px); border-color: rgba(212, 175, 55, 0.4); box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5); }
         .card-badge {
@@ -164,7 +156,7 @@
             background: var(--bg-news); border: 1px solid rgba(255, 255, 255, 0.05);
             border-radius: 16px; overflow: hidden; display: flex; flex-direction: column;
             text-decoration: none; transition: transform 0.3s ease, box-shadow 0.3s ease;
-            backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
         }
         .news-card:hover { transform: translateY(-6px); box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4); border-color: rgba(37, 211, 102, 0.5); }
         .news-image { width: 100%; height: 200px; object-fit: cover; }
@@ -180,7 +172,7 @@
         /* Партнерский блок */
         .partner-box {
             margin: 60px auto 100px; max-width: 900px; text-align: center; padding: 60px 40px;
-            background: rgba(16, 26, 43, 0.5); backdrop-filter: blur(15px);
+            background: rgba(16, 26, 43, 0.5); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
             border-radius: 30px; border: 1px solid var(--border-card);
         }
 
@@ -191,6 +183,9 @@
     </style>
 </head>
 <body>
+
+    <!-- Идеальный фон для телефонов (отдельный слой) -->
+    <div class="bg-space"></div>
 
     <!-- Световые туманности -->
     <div class="glow glow-1"></div>
