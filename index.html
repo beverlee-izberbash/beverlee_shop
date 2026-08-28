@@ -23,9 +23,7 @@
         body { background-color: var(--bg-dark); color: var(--text-main); overflow-x: hidden; line-height: 1.6; }
 
         /* Фоновые элементы */
-        .glow {
-            position: fixed; border-radius: 50%; filter: blur(150px); z-index: -1; opacity: 0.2; pointer-events: none;
-        }
+        .glow { position: fixed; border-radius: 50%; filter: blur(150px); z-index: -1; opacity: 0.2; pointer-events: none; }
         .glow-1 { width: 500px; height: 500px; background: #004e92; top: -100px; left: -100px; }
         .glow-2 { width: 600px; height: 600px; background: #d4af37; bottom: -200px; right: -100px; }
 
@@ -91,21 +89,20 @@
         }
         .card h3 { font-size: 1.6rem; margin-bottom: 15px; font-family: 'Playfair Display', serif; }
         .card p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 30px; line-height: 1.7; }
-        .price { font-size: 2rem; font-weight: 800; color: var(--gold); border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; }
+        
+        /* Стили для цены и рублей */
+        .price-box { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+        .price { font-size: 2rem; font-weight: 800; color: var(--gold); }
+        .price-rub { font-size: 1.1rem; color: var(--text-muted); font-weight: 400; opacity: 0.8; }
 
         /* Блок Отзывы */
-        .news-grid {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: 40px;
-        }
+        .news-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: 40px; }
         .news-card {
             background: var(--bg-news); border: 1px solid rgba(255, 255, 255, 0.05);
             border-radius: 16px; overflow: hidden; display: flex; flex-direction: column;
             text-decoration: none; transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
-        .news-card:hover {
-            transform: translateY(-6px); box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
-            border-color: rgba(37, 211, 102, 0.5);
-        }
+        .news-card:hover { transform: translateY(-6px); box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4); border-color: rgba(37, 211, 102, 0.5); }
         .news-image { width: 100%; height: 200px; object-fit: cover; }
         .news-content { padding: 25px; display: flex; flex-direction: column; flex-grow: 1; }
         .news-tag { font-size: 0.75rem; font-weight: 800; color: var(--gold); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 12px; }
@@ -113,8 +110,7 @@
         .news-excerpt { color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; margin-bottom: 20px; flex-grow: 1; }
         .news-meta {
             display: flex; justify-content: space-between; align-items: center;
-            border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 15px;
-            font-size: 0.85rem; color: #25d366; font-weight: 600;
+            border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 15px; font-size: 0.85rem; color: #25d366; font-weight: 600;
         }
 
         /* Партнерский блок */
@@ -169,7 +165,10 @@
                         <h3>Magic Pack</h3>
                         <p>Флагманский комплекс. Включает 6 упаковок Активного Кораллового Кальция и 3 упаковки Коэнзима QH. Полная перезагрузка организма.</p>
                     </div>
-                    <div class="price">$380</div>
+                    <div class="price-box">
+                        <span class="price">$380</span>
+                        <span class="price-rub" data-usd="380"></span>
+                    </div>
                 </div>
                 <div class="card reveal delay-2">
                     <div>
@@ -177,7 +176,10 @@
                         <h3>Top Force</h3>
                         <p>Сочетание горечишника японского и топинамбура. Идеально для снижения уровня сахара в крови и поддержки иммунитета.</p>
                     </div>
-                    <div class="price">$380</div>
+                    <div class="price-box">
+                        <span class="price">$380</span>
+                        <span class="price-rub" data-usd="380"></span>
+                    </div>
                 </div>
                 <div class="card reveal delay-3">
                     <div>
@@ -185,7 +187,10 @@
                         <h3>For Beauty</h3>
                         <p>Эликсир красоты изнутри. Пептиды коллагена, эластин и гиалуроновая кислота. Возвращает коже упругость, а суставам — подвижность.</p>
                     </div>
-                    <div class="price">$380</div>
+                    <div class="price-box">
+                        <span class="price">$380</span>
+                        <span class="price-rub" data-usd="380"></span>
+                    </div>
                 </div>
             </div>
         </section>
@@ -273,9 +278,10 @@
         <p>© 2026 Beverlee Club. Независимый дистрибьютор.</p>
     </footer>
 
-    <!-- Скрипт для плавных анимаций -->
+    <!-- Скрипты: Анимации и Курс Валют -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
+            // 1. Плавные анимации при скролле
             const reveals = document.querySelectorAll('.reveal');
             const observer = new IntersectionObserver((entries) => {
                 entries.forEach(entry => {
@@ -285,6 +291,32 @@
                 });
             }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
             reveals.forEach(reveal => observer.observe(reveal));
+
+            // 2. Умная конвертация валют (API)
+            async function fetchExchangeRate() {
+                try {
+                    // Обращаемся к бесплатному серверу курсов валют
+                    const response = await fetch('https://open.er-api.com/v6/latest/USD');
+                    const data = await response.json();
+                    const rate = data.rates.RUB;
+
+                    // Находим все цены в рублях и обновляем их
+                    document.querySelectorAll('.price-rub').forEach(el => {
+                        const usdPrice = parseFloat(el.getAttribute('data-usd'));
+                        const rubPrice = Math.round(usdPrice * rate);
+                        // Делаем красивый формат (например, 35 000 вместо 35000)
+                        const formattedRub = rubPrice.toLocaleString('ru-RU');
+                        el.innerHTML = `&approx; ${formattedRub} ₽`;
+                    });
+                } catch (error) {
+                    console.error('Не удалось загрузить курс, используем примерный:', error);
+                    // Запасной план, если сервер не ответил
+                    document.querySelectorAll('.price-rub').forEach(el => {
+                        el.innerHTML = `&approx; 35 000 ₽`; 
+                    });
+                }
+            }
+            fetchExchangeRate();
         });
     </script>
 </body>
