@@ -22,7 +22,7 @@
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
         body { background-color: var(--bg-dark); color: var(--text-main); overflow-x: hidden; line-height: 1.6; }
 
-        /* Фоновые элементы */
+        /* Фоновые элементы (свечение) */
         .glow { position: fixed; border-radius: 50%; filter: blur(150px); z-index: -1; opacity: 0.2; pointer-events: none; }
         .glow-1 { width: 500px; height: 500px; background: #004e92; top: -100px; left: -100px; }
         .glow-2 { width: 600px; height: 600px; background: #d4af37; bottom: -200px; right: -100px; }
@@ -45,21 +45,44 @@
             background: var(--gold-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
         }
         
-        /* Главный экран */
+        /* ГЛАВНЫЙ ЭКРАН (С ФОНОМ ОКЕАНА) */
         .hero {
-            min-height: 80vh; display: flex; flex-direction: column; justify-content: center;
-            align-items: center; text-align: center; padding: 60px 20px; max-width: 900px; margin: 0 auto;
+            position: relative;
+            min-height: 85vh; display: flex; flex-direction: column; justify-content: center;
+            align-items: center; text-align: center; padding: 80px 20px; 
+            background: linear-gradient(to bottom, rgba(7, 12, 20, 0.7), var(--bg-dark)),
+                        url('https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
         }
+        
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
         .premium-tag {
             font-size: 0.85rem; text-transform: uppercase; letter-spacing: 3px; color: var(--gold);
             margin-bottom: 25px; padding: 8px 20px; border: 1px solid var(--border-card);
-            border-radius: 30px; background: rgba(212, 175, 55, 0.05);
+            border-radius: 30px; background: rgba(212, 175, 55, 0.1);
+            backdrop-filter: blur(10px);
         }
-        .hero h1 { font-family: 'Playfair Display', serif; font-size: 4rem; line-height: 1.1; margin-bottom: 25px; }
+        
+        .hero h1 { 
+            font-family: 'Playfair Display', serif; font-size: 4rem; line-height: 1.1; margin-bottom: 25px; 
+        }
+        
+        .hero h1 span {
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
         .hero p { font-size: 1.15rem; color: var(--text-muted); max-width: 650px; margin-bottom: 40px; }
 
         /* Кнопки */
-        .cta-container { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; width: 100%; }
+        .cta-container { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; width: 100%; position: relative; z-index: 10; }
         .btn {
             padding: 18px 35px; border-radius: 12px; text-decoration: none; font-weight: 700;
             font-size: 1rem; transition: all 0.4s ease; display: inline-flex; align-items: center; gap: 10px;
@@ -90,7 +113,6 @@
         .card h3 { font-size: 1.6rem; margin-bottom: 15px; font-family: 'Playfair Display', serif; }
         .card p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 30px; line-height: 1.7; }
         
-        /* Стили для цены и рублей */
         .price-box { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
         .price { font-size: 2rem; font-weight: 800; color: var(--gold); }
         .price-rub { font-size: 1.1rem; color: var(--text-muted); font-weight: 400; opacity: 0.8; }
@@ -137,17 +159,19 @@
 
     <main>
         <section class="hero reveal">
-            <span class="premium-tag">Эксклюзивно из Японии</span>
-            <h1>Энергия жизни в <span>каждой клетке</span></h1>
-            <p>Премиальные программы минерального восстановления и омоложения организма от фармацевтического гиганта Shiseido Seiyaku.</p>
-            
-            <div class="cta-container">
-                <a href="https://t.me/ismailov_tagir" class="btn btn-client" target="_blank">
-                    💬 Заказать продукцию
-                </a>
-                <a href="https://t.me/ismailov_tagir" class="btn btn-partner" target="_blank">
-                    💼 Стать партнером
-                </a>
+            <div class="hero-content">
+                <span class="premium-tag">Эксклюзивно из Японии</span>
+                <h1>Энергия жизни в <span>каждой клетке</span></h1>
+                <p>Премиальные программы минерального восстановления и омоложения организма от фармацевтического гиганта Shiseido Seiyaku.</p>
+                
+                <div class="cta-container">
+                    <a href="https://t.me/ismailov_tagir" class="btn btn-client" target="_blank">
+                        💬 Заказать продукцию
+                    </a>
+                    <a href="https://t.me/ismailov_tagir" class="btn btn-partner" target="_blank">
+                        💼 Стать партнером
+                    </a>
+                </div>
             </div>
         </section>
 
@@ -295,22 +319,18 @@
             // 2. Умная конвертация валют (API)
             async function fetchExchangeRate() {
                 try {
-                    // Обращаемся к бесплатному серверу курсов валют
                     const response = await fetch('https://open.er-api.com/v6/latest/USD');
                     const data = await response.json();
                     const rate = data.rates.RUB;
 
-                    // Находим все цены в рублях и обновляем их
                     document.querySelectorAll('.price-rub').forEach(el => {
                         const usdPrice = parseFloat(el.getAttribute('data-usd'));
                         const rubPrice = Math.round(usdPrice * rate);
-                        // Делаем красивый формат (например, 35 000 вместо 35000)
                         const formattedRub = rubPrice.toLocaleString('ru-RU');
                         el.innerHTML = `&approx; ${formattedRub} ₽`;
                     });
                 } catch (error) {
-                    console.error('Не удалось загрузить курс, используем примерный:', error);
-                    // Запасной план, если сервер не ответил
+                    console.error('Не удалось загрузить курс:', error);
                     document.querySelectorAll('.price-rub').forEach(el => {
                         el.innerHTML = `&approx; 35 000 ₽`; 
                     });
