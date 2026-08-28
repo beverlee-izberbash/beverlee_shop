@@ -29,7 +29,7 @@
         .glow-1 { width: 500px; height: 500px; background: #004e92; top: -100px; left: -100px; }
         .glow-2 { width: 600px; height: 600px; background: #d4af37; bottom: -200px; right: -100px; }
 
-        /* Анимации появления (Scroll Reveal) */
+        /* Анимации появления */
         .reveal { opacity: 0; transform: translateY(40px); transition: all 0.9s cubic-bezier(0.25, 1, 0.5, 1); }
         .reveal.active { opacity: 1; transform: translateY(0); }
         .delay-1 { transition-delay: 0.1s; }
@@ -75,6 +75,7 @@
         .section-wrapper { padding: 80px 20px; max-width: 1200px; margin: 0 auto; }
         .section-title { text-align: center; margin-bottom: 50px; }
         .section-title h2 { font-family: 'Playfair Display', serif; font-size: 2.8rem; margin-bottom: 15px; }
+        .section-subtitle { color: var(--text-muted); font-size: 1.1rem; max-width: 700px; margin: 0 auto; line-height: 1.6; }
         
         /* Каталог */
         .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
@@ -92,9 +93,9 @@
         .card p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 30px; line-height: 1.7; }
         .price { font-size: 2rem; font-weight: 800; color: var(--gold); border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; }
 
-        /* Блок Статьи и Отзывы (В стиле Red Bull) */
+        /* Блок Отзывы (В стиле Red Bull) */
         .news-grid {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px;
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: 40px;
         }
         .news-card {
             background: var(--bg-news); border: 1px solid rgba(255, 255, 255, 0.05);
@@ -103,7 +104,7 @@
         }
         .news-card:hover {
             transform: translateY(-6px); box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
-            border-color: rgba(212, 175, 55, 0.3);
+            border-color: rgba(37, 211, 102, 0.5); /* Зеленое свечение WhatsApp при наведении */
         }
         .news-image { width: 100%; height: 200px; object-fit: cover; }
         .news-content { padding: 25px; display: flex; flex-direction: column; flex-grow: 1; }
@@ -113,7 +114,7 @@
         .news-meta {
             display: flex; justify-content: space-between; align-items: center;
             border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 15px;
-            font-size: 0.8rem; color: #7f8ea3; font-weight: 600;
+            font-size: 0.85rem; color: #25d366; font-weight: 600; /* Цвет WhatsApp */
         }
 
         /* Партнерский блок */
@@ -158,7 +159,7 @@
         <section class="section-wrapper">
             <div class="section-title reveal">
                 <h2>Коллекция Здоровья</h2>
-                <p style="color: var(--text-muted);">Лучшие разработки японских ученых для вашего организма</p>
+                <p class="section-subtitle">Лучшие разработки японских ученых для вашего организма</p>
             </div>
 
             <div class="grid">
@@ -192,63 +193,64 @@
         <!-- НОВЫЙ БЛОК: Статьи и Отзывы -->
         <section class="section-wrapper" style="padding-top: 40px;">
             <div class="section-title reveal">
-                <h2>Результаты и Отзывы</h2>
-                <p style="color: var(--text-muted);">Реальные истории восстановления и статьи о здоровье</p>
+                <h2>Истории, в которые сложно поверить</h2>
+                <p class="section-subtitle" style="margin-bottom: 10px;">Мы не публикуем фальшивые текстовые отзывы, написанные на заказ.</p>
+                <p class="section-subtitle">Перейдите в наш закрытый чат, чтобы увидеть реальные видео-отзывы, анализы «до/после» и голосовые сообщения от живых людей.</p>
             </div>
 
             <div class="news-grid">
-                <!-- Карточка 1 -->
+                <!-- Карточка 1: ДЦП -->
                 <a href="https://chat.whatsapp.com/YOUR_CLIENT_GROUP_LINK" class="news-card reveal delay-1">
+                    <img src="https://images.unsplash.com/photo-1544253915-d72b2512a14b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Поддержка при ДЦП" class="news-image">
+                    <div class="news-content">
+                        <span class="news-tag">НЕВРОЛОГИЯ И ДЕТИ</span>
+                        <h3 class="news-title">Поддержка при ДЦП: история мамы, которая увидела результаты</h3>
+                        <p class="news-excerpt">Снижение спастики мышц, улучшение сна и укрепление иммунитета. Как минеральный комплекс помогает детям во время тяжелых курсов реабилитации.</p>
+                        <div class="news-meta">
+                            <span>Смотреть видео в WhatsApp</span>
+                            <span>➔</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Карточка 2: Пневмония -->
+                <a href="https://chat.whatsapp.com/YOUR_CLIENT_GROUP_LINK" class="news-card reveal delay-2">
+                    <img src="https://images.unsplash.com/photo-1583324113626-70df0f4deaab?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Восстановление легких" class="news-image">
+                    <div class="news-content">
+                        <span class="news-tag">ВОССТАНОВЛЕНИЕ ПОСЛЕ БОЛЕЗНИ</span>
+                        <h3 class="news-title">Как вернуть силы после тяжелой пневмонии и Ковида?</h3>
+                        <p class="news-excerpt">Одышка, слабость и выпадение волос. В чате наши клиенты делятся анализами и рассказывают, как Коэнзим QH помог им заново начать дышать полной грудью.</p>
+                        <div class="news-meta">
+                            <span>Читать истории в чате</span>
+                            <span>➔</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Карточка 3: Суставы/Грыжи -->
+                <a href="https://chat.whatsapp.com/YOUR_CLIENT_GROUP_LINK" class="news-card reveal delay-3">
                     <img src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Здоровье суставов" class="news-image">
                     <div class="news-content">
-                        <span class="news-tag">СУСТАВЫ И КОСТИ</span>
-                        <h3 class="news-title">Свобода движения: как я забыла о боли в коленях</h3>
-                        <p class="news-excerpt">«Долгие годы остеохондроз и боль в суставах не давали покоя. Спустя два месяца приема Magic Pack я снова могу долго ходить и вести активный образ жизни без уколов».</p>
+                        <span class="news-tag">СУСТАВЫ И ПОЗВОНОЧНИК</span>
+                        <h3 class="news-title">Жизнь без боли при артрозе и межпозвоночных грыжах</h3>
+                        <p class="news-excerpt">Вместо ежедневных уколов и горстей обезболивающих. Посмотрите видео наших клиентов о том, как активный кальций восстанавливает хрящевую ткань.</p>
                         <div class="news-meta">
-                            <span>Читать отзыв</span>
-                            <span>3 мин</span>
+                            <span>Смотреть отзывы в WhatsApp</span>
+                            <span>➔</span>
                         </div>
                     </div>
                 </a>
 
-                <!-- Карточка 2 -->
-                <a href="https://chat.whatsapp.com/YOUR_CLIENT_GROUP_LINK" class="news-card reveal delay-2">
-                    <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Иммунитет" class="news-image">
-                    <div class="news-content">
-                        <span class="news-tag">ИММУНИТЕТ И ЭНЕРГИЯ</span>
-                        <h3 class="news-title">Восстановление дыхания и мощный прилив сил</h3>
-                        <p class="news-excerpt">«Сильнейшая слабость после пневмонии не проходила неделями. Коэнзим QH и минералы из комплекса помогли мне восстановить легкие и вернуть энергию».</p>
-                        <div class="news-meta">
-                            <span>Читать отзыв</span>
-                            <span>2 мин</span>
-                        </div>
-                    </div>
-                </a>
-
-                <!-- Карточка 3 -->
-                <a href="https://chat.whatsapp.com/YOUR_CLIENT_GROUP_LINK" class="news-card reveal delay-3">
-                    <img src="https://images.unsplash.com/photo-1511295742362-92c96b124e52?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Нервная система" class="news-image">
-                    <div class="news-content">
-                        <span class="news-tag">НЕРВНАЯ СИСТЕМА</span>
-                        <h3 class="news-title">Жизнь без бессонницы и стресса</h3>
-                        <p class="news-excerpt">«Раньше я была полностью зависима от снотворных препаратов. Сейчас мой сон глубокий, а нервная система абсолютно спокойно реагирует на любые стрессовые ситуации».</p>
-                        <div class="news-meta">
-                            <span>Читать отзыв</span>
-                            <span>4 мин</span>
-                        </div>
-                    </div>
-                </a>
-
-                <!-- Карточка 4 -->
+                <!-- Карточка 4: Сахар/Давление -->
                 <a href="https://chat.whatsapp.com/YOUR_CLIENT_GROUP_LINK" class="news-card reveal delay-1">
                     <img src="https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Сосуды" class="news-image">
                     <div class="news-content">
                         <span class="news-tag">СОСУДЫ И КРОВЬ</span>
-                        <h3 class="news-title">Нормализация давления и сахара в крови</h3>
-                        <p class="news-excerpt">«Потрясающий результат: благодаря курсу активного кораллового кальция сахар пришел в норму, а опасные скачки артериального давления остались в прошлом».</p>
+                        <h3 class="news-title">Стабилизация давления: результаты без эффекта плацебо</h3>
+                        <p class="news-excerpt">Медицинские факты и реальные анализы. Узнайте, как японский комплекс помогает очистить сосуды и нормализовать уровень сахара в крови.</p>
                         <div class="news-meta">
-                            <span>Читать отзыв</span>
-                            <span>3 мин</span>
+                            <span>Посмотреть результаты</span>
+                            <span>➔</span>
                         </div>
                     </div>
                 </a>
